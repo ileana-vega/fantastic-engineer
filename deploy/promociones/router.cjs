@@ -6,6 +6,9 @@ const { promisify } = require('node:util');
 const scrypt = promisify(crypto.scrypt);
 const BRANDS = ['smc', 'turck', 'chint', 'delta'];
 const LIMIT = 25 * 1024 * 1024;
+function externalImage(value) {
+  try { const u=new URL(value); return u.protocol==='https:' && !u.username && !u.password && u.hostname!=='ceitsa.mx' && !u.hostname.endsWith('.ceitsa.mx'); } catch { return false; }
+}
 function fail(status, message) { const e = new Error(message); e.status = status; throw e; }
 function validate(input) {
   if (!input || !input.brands || !Array.isArray(input.products) || input.products.length > 2000) fail(400, 'Catálogo inválido.');
@@ -14,14 +17,9 @@ function validate(input) {
   const flag = v => { if (typeof v !== 'boolean') fail(400, 'Estado inválido.'); return v; };
   const url = v => { try { const u = new URL(v); if (u.protocol === 'https:' && !u.username && !u.password) return str(v, 4096); } catch {} fail(400, 'Usa enlaces HTTPS válidos.'); };
   const image = v => {
-    if (typeof v !== 'string') fail(400, 'Imagen inválida.');
-    if (!v.startsWith('data:')) return url(v);
-    const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(v);
-    if (!m) fail(400, 'Formato de imagen no permitido.');
-    const b = Buffer.from(m[2], 'base64');
-    const valid = m[1] === 'png' ? b.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')) : m[1] === 'jpeg' ? b[0]===255 && b[1]===216 && b[2]===255 : b.toString('ascii',0,4)==='RIFF' && b.toString('ascii',8,12)==='WEBP';
-    if (!valid || b.length > 1024*1024) fail(400, 'Imagen inválida o mayor de 1 MB.');
-    return v;
+    if (v==='') return '';
+    if (!externalImage(v)) fail(400, 'Usa un enlace HTTPS de una imagen alojada fuera de ceitsa.mx. No se admiten archivos cargados.');
+    return url(v);
   };
   const brands = Object.fromEntries(BRANDS.map(k => { const b=input.brands[k]; if (!b) fail(400,'Marca faltante.'); return [k,{deleted:flag(b.deleted),restores:count(b.restores)}]; }));
   const ids = new Set();
@@ -29,7 +27,7 @@ function validate(input) {
     if (!p || !BRANDS.includes(p.brand)) fail(400,'Marca inválida.');
     const id=str(p.id,100); if (!id || ids.has(id)) fail(400,'Identificador duplicado.'); ids.add(id);
     if (p.percent !== null && (typeof p.percent!=='number' || !Number.isFinite(p.percent) || p.percent<0 || p.percent>100)) fail(400,'Descuento inválido.');
-    return {id,brand:p.brand,title:str(p.title,500),description:str(p.description,8000),image:image(p.image),link:url(p.link),discount:p.discount ? url(p.discount) : '',percent:p.percent,deleted:flag(p.deleted),restores:count(p.restores)};
+    return {id,brand:p.brand,title:str(p.title,500),description:str(p.description,8000),image:p.deleted?'':image(p.image),link:url(p.link),discount:p.discount ? image(p.discount) : '',percent:p.percent,deleted:flag(p.deleted),restores:count(p.restores)};
   });
   return {brands,products};
 }
@@ -38,6 +36,13 @@ function createHandler(options = {}) {
   const config = JSON.parse(fs.readFileSync(path.join(dir,'config.json'),'utf8'));
   const file = path.join(dir,'catalog.json');
   let catalog = JSON.parse(fs.readFileSync(file,'utf8'));
+  // Remove old embedded photos and private historical copies on the first request after restart.
+  const sanitized=validate({...catalog,products:catalog.products.map(p=>({...p,image:externalImage(p.image)?p.image:'',discount:externalImage(p.discount)?p.discount:''}))});
+  if(JSON.stringify(sanitized.products)!==JSON.stringify(catalog.products) || JSON.stringify(sanitized.brands)!==JSON.stringify(catalog.brands)) {
+    catalog={...sanitized,revision:crypto.randomUUID(),publishedAt:new Date().toISOString()};
+    fs.writeFileSync(path.join(dir,'catalog.tmp'),JSON.stringify(catalog),{mode:0o600});fs.renameSync(path.join(dir,'catalog.tmp'),file);
+  }
+  for(const name of ['catalog.previous.json','catalog.tmp']) fs.rmSync(path.join(dir,name),{force:true});
   const sessions = new Map(), attempts = new Map();
   let activeLogins = 0;
   const cookieName = '__Secure-ceitsa_promociones';
@@ -45,7 +50,7 @@ function createHandler(options = {}) {
   const readBody = async req => {
     if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) fail(415,'Se requiere JSON.');
     let size=0, chunks=[];
-    for await (const chunk of req) { size+=chunk.length; if(size>LIMIT) fail(413,'Publica menos imágenes a la vez (máximo 25 MB).'); chunks.push(chunk); }
+    for await (const chunk of req) { size+=chunk.length; if(size>LIMIT) fail(413,'El catálogo supera el límite de 25 MB.'); chunks.push(chunk); }
     try { return JSON.parse(Buffer.concat(chunks).toString()); } catch { fail(400,'JSON inválido.'); }
   };
   return async function handler(req,res) {
@@ -93,9 +98,8 @@ function createHandler(options = {}) {
         if(body.revision!==catalog.revision) fail(409,'Otra persona publicó cambios. Reabre el panel antes de continuar.');
         const next={...validate(body.catalog),revision:crypto.randomUUID(),publishedAt:new Date().toISOString()};
         const serialized=JSON.stringify(next);
-        if(Buffer.byteLength(serialized)>LIMIT) fail(413,'El catálogo supera 25 MB. Reduce el tamaño de las fotos.');
+        if(Buffer.byteLength(serialized)>LIMIT) fail(413,'El catálogo supera el límite de 25 MB.');
         // Synchronous atomic replacement keeps revision checks and writes ordered in this single PM2 process.
-        fs.copyFileSync(file,path.join(dir,'catalog.previous.json'));
         const tmp=path.join(dir,'catalog.tmp');
         fs.writeFileSync(tmp,serialized,{mode:0o600}); fs.renameSync(tmp,file);
         catalog=next; return send(200,{catalog});
