@@ -25,7 +25,6 @@
     1150,
     "Técnico revisando el vaso de la purga automática del secador de aire comprimido."
   ],
-  "caption": "Recreación ilustrativa generada con IA.",
   "body": "Una purga que deja escapar aire y un secador que se detiene al aumentar la carga requieren revisiones distintas. Según la causa, podemos corregir fugas, retirar obstrucciones o sustituir la purga, una válvula, un sensor o un temporizador. Cuando el modelo lo permite, ajustamos los parámetros según las especificaciones de SMC y verificamos el funcionamiento después de la reparación.",
   "guide": {
     "heading": "¿Qué indica el termómetro de tu secador IDFA?",
