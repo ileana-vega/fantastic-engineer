@@ -1,0 +1,48 @@
+.services-menu { position: relative; }
+.services-menu summary {
+  cursor: pointer;
+  color: #565b64;
+  font-size: clamp(14px, .9vw, 16px);
+  font-weight: 700;
+  list-style: none;
+  line-height: 62px;
+}
+.services-menu summary::-webkit-details-marker { display: none; }
+.services-menu summary::after {
+  content: "";
+  display: inline-block;
+  margin: 0 0 3px 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+}
+.services-menu[open] summary, .services-menu:has(.active) summary { color: #00549f; }
+.services-menu > div {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 310px;
+  background: white;
+  padding: 6px;
+  border-top: 3px solid #00549f;
+  box-shadow: 0 10px 24px #1f2d3a24;
+}
+.site-header .menu .services-menu a {
+  display: flex;
+  min-height: 46px;
+  padding: 8px 12px;
+  font-size: 15px;
+  white-space: normal;
+}
+.site-header .menu .services-menu a:is(:hover,:focus-visible) { background: #e6f4fe; }
+#servicios { scroll-margin-top: 84px; }
+@media (min-width: 1181px) and (max-width: 1360px) {
+  .site-header .navbar .menu { gap: 14px; }
+}
+@media (max-width: 1180px) {
+  .site-header .navbar .menu.open { max-height: calc(100dvh - 64px); overflow-y: auto; gap: 0; }
+  .services-menu summary { line-height: 42px; font-size: 16px; }
+  .services-menu > div { position: static; transform: none; width: auto; box-shadow: none; background: #f4f7fa; }
+}

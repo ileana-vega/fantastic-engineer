@@ -10,6 +10,21 @@
 
   const toggle = document.querySelector(".menu-toggle");
   const menu = document.querySelector(".menu");
+  const services = menu?.querySelector(".services-menu");
+  if (services) {
+    document.addEventListener("click", (event) => {
+      if (!services.contains(event.target)) services.open = false;
+    });
+    services.addEventListener("focusout", (event) => {
+      if (!services.contains(event.relatedTarget)) services.open = false;
+    });
+    services.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        services.open = false;
+        services.querySelector("summary").focus();
+      }
+    });
+  }
   if (toggle && menu) {
     toggle.addEventListener("click", () => {
       const open = menu.classList.toggle("open");

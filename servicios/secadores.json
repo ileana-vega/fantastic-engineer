@@ -1,0 +1,50 @@
+{
+  "slug": "mantenimiento-secadores-smc",
+  "title": "Mantenimiento de secadores de aire comprimido SMC",
+  "description": "¿Hay agua en tu línea de aire comprimido? Cotiza el mantenimiento de tu secador SMC por refrigeración y la revisión de la purga, los filtros y el condensador.",
+  "heading": "Mantenimiento de secadores de aire comprimido SMC",
+  "intro": "¿Encuentras agua en los filtros de la línea aunque el secador esté encendido? En un secador por refrigeración, el aire se enfría para separar la humedad y la purga expulsa el agua acumulada. Revisamos ambas etapas y las condiciones de entrada del aire para localizar el problema.",
+  "button": "Cotizar mantenimiento de secador",
+  "message": "Hola, me interesa cotizar el mantenimiento de un secador de aire comprimido SMC. Puedo compartir el modelo y las condiciones de operación.",
+  "signals": "Señales que conviene investigar",
+  "items": [
+    "Aparece agua después del secador o cerca de las herramientas neumáticas.",
+    "La purga deja de descargar condensado o pierde aire de forma continua.",
+    "La presión a la salida baja más de lo habitual para el mismo consumo.",
+    "El indicador de temperatura sale de su rango normal o el equipo se detiene por una alarma."
+  ],
+  "preventive": "Mantenimiento preventivo",
+  "steps": {
+    "Descarga del condensado": "Comprobamos el funcionamiento de la purga automática y verificamos que el agua pueda salir por la línea de drenaje sin obstrucciones.",
+    "Ventilación y limpieza": "Retiramos polvo del gabinete, el filtro de ventilación, el ventilador y el condensador en los modelos enfriados por aire. Revisamos también el estado de los filtros de la línea de aire comprimido que formen parte del servicio.",
+    "Condiciones de operación": "Inspeccionamos las conexiones eléctricas y buscamos indicios de corrosión, desgaste o fugas. Comparamos las temperaturas de entrada y salida y la presión con las condiciones previstas para el modelo. Si se dispone del instrumento adecuado, verificamos el punto de rocío a presión."
+  },
+  "corrective": "Mantenimiento correctivo",
+  "repair": [
+    "secador-purga",
+    1150,
+    "Técnico revisando el vaso de la purga automática del secador de aire comprimido."
+  ],
+  "caption": "Recreación ilustrativa generada con IA.",
+  "body": "Una purga que deja escapar aire y un secador que se detiene al aumentar la carga requieren revisiones distintas. Según la causa, podemos corregir fugas, retirar obstrucciones o sustituir la purga, una válvula, un sensor o un temporizador. Cuando el modelo lo permite, ajustamos los parámetros según las especificaciones de SMC y verificamos el funcionamiento después de la reparación.",
+  "guide": {
+    "heading": "¿Qué indica el termómetro de tu secador IDFA?",
+    "intro": "En los secadores IDFA con termómetro de evaporación y escala de color, la aguja muestra la temperatura del refrigerante. Si tu equipo tiene este indicador, comparte una foto del frente y otra de la placa donde se vea el código completo, incluidos los sufijos.",
+    "readings": {
+      "La aguja supera la zona verde": "Revisamos si el calor se acumula alrededor del secador, si hay polvo en la rejilla o si el aire del compresor entra demasiado caliente. Indica si ocurre en las horas de mayor calor.",
+      "La aguja está en verde y aparece agua": "El indicador puede estar en su rango normal aunque la purga no descargue. También revisamos si una derivación permite que pase aire sin secar o si otra línea se une a la red después del secador.",
+      "El agua aparece al reiniciar": "El aire puede arrastrar condensado que quedó en el equipo. Para orientar la revisión, indica cuánto duró el paro y si el agua aparece solo al arranque o durante todo el turno.",
+      "Baja la presión en las herramientas": "Si tienes manómetros, comparte las lecturas de entrada y salida tomadas al mismo tiempo y con la línea en uso. Un filtro obstruido o una válvula parcialmente cerrada pueden limitar el paso del aire."
+    },
+    "note": "Estas referencias corresponden a las variantes IDFA incluidas en el manual de SMC. Para solicitar la revisión basta con compartir las lecturas visibles, sin desmontar la purga ni abrir el gabinete.",
+    "source": "Manual oficial de SMC · Serie IDFA, capítulo 6 (PDF en inglés)",
+    "url": "https://www.smcworld.com/upfiles/manual/en-jp/files/DOC1090580.pdf"
+  },
+  "faq": {
+    "¿Es normal que el ventilador se detenga y vuelva a arrancar?": "En los modelos IDFA descritos en el manual, el ventilador puede trabajar por ciclos según la temperatura ambiente y la del aire comprimido. Si el compresor del secador sigue funcionando y el termómetro permanece en verde, ese comportamiento puede ser normal. Si se detiene todo el equipo, indícalo al solicitar la revisión.",
+    "¿El agua en la red siempre indica una falla del secador?": "No siempre. También puede aparecer si el caudal o la temperatura de entrada superan la capacidad del equipo, si hay una línea de derivación abierta o si quedó agua acumulada en la tubería. Saber en qué punto aparece y en qué turno ocurre ayuda a orientar la revisión.",
+    "¿Qué indica el punto de rocío a presión?": "Es la temperatura a la que el vapor de agua empieza a condensarse a la presión de la línea. Si una tubería se enfría por debajo de ese valor, puede formarse agua en su interior. Para conocer ese valor se necesita un medidor de punto de rocío. El termómetro de evaporación del equipo indica la temperatura del refrigerante."
+  },
+  "quote": "Solicita una cotización para tu secador",
+  "instructions": "Envíanos el modelo o una foto de la placa, tu ciudad y una descripción del problema. Si aparece agua, indícanos dónde la detectaste y cuándo ocurre. La presión de trabajo, el caudal y cualquier alarma disponible también ayudan a preparar la revisión."
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "mantenimiento-chillers-smc",
+  "title": "Mantenimiento de chillers SMC | Diagnóstico y reparación",
+  "description": "¿Tu chiller SMC pierde caudal o no alcanza la temperatura programada? Solicita una revisión de la bomba, los filtros y el circuito de enfriamiento.",
+  "heading": "Mantenimiento de chillers SMC",
+  "intro": "¿Tu chiller tarda más en enfriar o se detiene por una alarma de flujo? Revisamos cómo circula el fluido y cómo se disipa el calor para identificar la causa y definir qué conviene limpiar, ajustar o reparar.",
+  "button": "Cotizar mantenimiento de chiller",
+  "message": "Hola, me interesa cotizar el mantenimiento de un chiller SMC. Puedo compartir el modelo y los síntomas del equipo.",
+  "hero": [
+    "chiller-inspeccion",
+    1150,
+    "Ingeniero revisando un chiller SMC abierto sobre la mesa de trabajo."
+  ],
+  "signals": "¿Cuándo conviene revisar el chiller?",
+  "items": [
+    "La temperatura real se aleja de la programada durante la producción.",
+    "Se repiten las alarmas de bajo caudal o de temperatura alta.",
+    "Aparecen goteos en la bomba, las mangueras o las conexiones.",
+    "El equipo vibra o hace un ruido distinto al habitual."
+  ],
+  "preventive": "¿Qué incluye el mantenimiento preventivo?",
+  "inspection": [
+    "chiller-deposito",
+    1567,
+    "Vista del depósito, las mangueras y las tuberías del chiller durante la inspección."
+  ],
+  "steps": {
+    "Circulación del fluido": "Revisamos el depósito, las tuberías y los filtros del circuito. Si encontramos sedimentos o incrustaciones que limitan el paso del fluido, proponemos la limpieza adecuada para ese modelo y el cambio de los filtros que lo requieran.",
+    "Disipación de calor": "Limpiamos el gabinete y las entradas de ventilación. En los equipos enfriados por aire revisamos el filtro de entrada y lo limpiamos o sustituimos según su estado y el manual del modelo. También retiramos el polvo del serpentín del condensador, las rejillas y las aspas del ventilador para que el aire pase entre las aletas.",
+    "Estado de la bomba": "Buscamos rastros de fuga alrededor del sello mecánico y revisamos si hay ruido o vibración en los rodamientos. Estos indicios ayudan a decidir si hace falta desmontar la bomba."
+  },
+  "corrective": "Cuando el chiller necesita reparación",
+  "repair": [
+    "chiller-bomba",
+    1623,
+    "Técnico revisando la bomba de circulación de un chiller SMC."
+  ],
+  "body": "Si la revisión confirma una falla, te explicamos qué componente requiere atención. Por ejemplo, una fuga en el eje de la bomba puede requerir un sello mecánico nuevo. Si el problema es el desgaste de los rodamientos, evaluamos su reemplazo. Después de la intervención comprobamos el caudal y comparamos la temperatura real con la programada en las condiciones de prueba acordadas.",
+  "guide": {
+    "heading": "¿Qué indica la alarma de tu chiller HRS?",
+    "intro": "Si tu equipo es de la serie HRS estándar, toma una foto del panel mientras aparece la alarma. Anota el modelo completo de la placa y si el aviso apareció al arrancar o durante la producción. Estos son algunos ejemplos del catálogo de SMC.",
+    "readings": {
+      "AL01 · Nivel bajo en el depósito": "Indica que el nivel del fluido es bajo. Si puedes ver el indicador de nivel desde el exterior, incluye una foto y menciona si has observado goteos.",
+      "AL02 · Temperatura de salida alta": "El fluido sale del chiller a una temperatura elevada. Si tienes una lectura previa a la alarma, compártela junto con la temperatura programada.",
+      "AL07 · Funcionamiento anormal de la bomba": "El equipo detectó una anomalía en la operación de la bomba. Indica si escuchaste un ruido distinto o notaste vibración antes del aviso.",
+      "AL09 · Caída de presión a la salida": "El aviso se refiere a la presión del fluido. Para saber si también disminuyó el caudal, necesitamos una lectura de flujo o revisar el circuito."
+    },
+    "note": "El significado de cada código se confirma con el manual del modelo. Una alarma por sí sola no determina qué pieza hay que sustituir.",
+    "source": "Catálogo oficial de SMC · Serie HRS estándar (PDF en inglés)",
+    "url": "https://ca01.smcworld.com/catalog/Chiller-en/mpv/cat43-hrs_en/data/cat43-hrs_en.pdf#page=23"
+  },
+  "faq": {
+    "¿Qué significan PV y SV en la pantalla del HRS?": "En la pantalla principal de temperatura, PV muestra la temperatura actual del fluido a la salida y SV muestra la temperatura programada. Si hay una alarma, el espacio de PV puede mostrar el código. En otros menús, los valores corresponden al parámetro seleccionado.",
+    "¿Una alarma de bajo flujo significa que hay que cambiar la bomba?": "Un filtro obstruido, un nivel bajo en el depósito o una restricción en las tuberías también pueden reducir el caudal. Conviene revisar el circuito antes de decidir si se sustituye la bomba.",
+    "¿Cada cuánto debo programar el mantenimiento?": "El intervalo depende del modelo, las horas de operación, el fluido y el polvo en el ambiente. El manual del equipo y el historial de servicio son el punto de partida para programar la siguiente revisión."
+  },
+  "quote": "Solicita una cotización para tu chiller",
+  "instructions": "Comparte el modelo o una foto de la placa, la ciudad donde está el equipo y la falla que observaste. Si tienes el código de alarma, la temperatura programada y la lectura real, inclúyelos. Para una visita preventiva, indica cuándo se realizó el último servicio."
+}
