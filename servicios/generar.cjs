@@ -75,7 +75,7 @@ for (const data of pages) {
         <h2>${data.corrective}</h2>
         <p>${data.body}</p>
       </section>
-      ${photo(data.repair, false, data.caption)}
+      ${data.repair ? photo(data.repair, false, data.caption) : ""}
       <section class="smc-faq">
         <h2>Preguntas frecuentes</h2>
         ${Object.entries(data.faq).map(([question, answer]) => `<details>

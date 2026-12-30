@@ -30,11 +30,6 @@
     "Estado de la bomba": "Buscamos rastros de fuga alrededor del sello mecánico y revisamos si hay ruido o vibración en los rodamientos. Estos indicios ayudan a decidir si hace falta desmontar la bomba."
   },
   "corrective": "Cuando el chiller necesita reparación",
-  "repair": [
-    "chiller-bomba",
-    1623,
-    "Técnico revisando la bomba de circulación de un chiller SMC."
-  ],
   "body": "Si la revisión confirma una falla, te explicamos qué componente requiere atención. Por ejemplo, una fuga en el eje de la bomba puede requerir un sello mecánico nuevo. Si el problema es el desgaste de los rodamientos, evaluamos su reemplazo. Después de la intervención comprobamos el caudal y comparamos la temperatura real con la programada en las condiciones de prueba acordadas.",
   "guide": {
     "heading": "¿Qué indica la alarma de tu chiller HRS?",
@@ -46,8 +41,8 @@
       "AL09 · Caída de presión a la salida": "El aviso se refiere a la presión del fluido. Para saber si también disminuyó el caudal, necesitamos una lectura de flujo o revisar el circuito."
     },
     "note": "El significado de cada código se confirma con el manual del modelo. Una alarma por sí sola no determina qué pieza hay que sustituir.",
-    "source": "Catálogo oficial de SMC · Serie HRS estándar (PDF en inglés)",
-    "url": "https://ca01.smcworld.com/catalog/Chiller-en/mpv/cat43-hrs_en/data/cat43-hrs_en.pdf#page=23"
+    "source": "Catálogo oficial de SMC · Serie HRS estándar (PDF en español)",
+    "url": "https://ceitsa.com.mx/docs/hrs-g-es-ceitsa.pdf"
   },
   "faq": {
     "¿Qué significan PV y SV en la pantalla del HRS?": "En la pantalla principal de temperatura, PV muestra la temperatura actual del fluido a la salida y SV muestra la temperatura programada. Si hay una alarma, el espacio de PV puede mostrar el código. En otros menús, los valores corresponden al parámetro seleccionado.",

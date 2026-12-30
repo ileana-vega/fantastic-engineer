@@ -62,6 +62,8 @@
   .corrective { row-gap: 24px; }
   .corrective figure { grid-area: 1 / 2 / 3 / 3; }
   .corrective section:first-child { align-self: end; }
+  .corrective:not(:has(figure)) { grid-template-columns: 1fr 1fr; }
+  .corrective:not(:has(figure)) section { align-self: start; }
   .smc-faq { align-self: start; }
 }
 .smc details { border-bottom: 1px solid var(--line); }
